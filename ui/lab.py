@@ -85,6 +85,7 @@ def checked(design: Design) -> lab_data.LabData | None:
 
 def demo_banner() -> None:
     """Make clear when results come from the synthetic demo data."""
+    ensure_table()
     if st.session_state.get("lab_source") == DEMO:
         st.warning("You are looking at synthetic demo data, not lab measurements. "
                    "Use the Data Import & Validation page to enter or upload your own readings.")
