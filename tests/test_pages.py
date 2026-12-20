@@ -162,3 +162,8 @@ def test_local_detection(url, local):
     ui.store.__spec__.loader.exec_module(store)
     with patch.object(store, "st", SimpleNamespace(context=SimpleNamespace(url=url))):
         assert store.is_local() is local
+
+
+def test_calibration_opened_first_warns_about_demo_data():
+    at = load("pages/6_Model_Calibration.py")
+    assert any("synthetic demo data" in w.value for w in at.warning)
