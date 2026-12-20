@@ -1,0 +1,96 @@
+# Packing media defaults. Every value can be overridden in the app.
+#
+# basis: "literature" = typical range given in the cited source
+#        "assumption" = engineering starting value; measure your own media
+# contact_factor scales the empirical contact-time filtration model only.
+# It is an uncalibrated assumption for every medium (silica sand = 1).
+
+silica_sand:
+  name: Silica sand
+  diameter_mm: 0.7
+  diameter_range_mm: [0.4, 1.2]
+  sphericity: 0.80
+  sphericity_range: [0.75, 0.85]
+  porosity: 0.42
+  porosity_dense: 0.38
+  porosity_loose: 0.47
+  density_kg_m3: 2650
+  contact_factor: 1.0
+  basis: literature
+  source: "Porosity, sphericity and density are consistent with typical filter-sand values in Crittenden et al. (2012), MWH's Water Treatment, 3rd ed."
+  notes: "Standard rapid-filter medium. Fine grains capture particles well but raise pressure drop quickly, roughly as 1/d²."
+
+gravel:
+  name: Gravel
+  diameter_mm: 3.0
+  diameter_range_mm: [2.0, 10.0]
+  sphericity: 0.70
+  sphericity_range: [0.65, 0.75]
+  porosity: 0.41
+  porosity_dense: 0.37
+  porosity_loose: 0.46
+  density_kg_m3: 2650
+  contact_factor: 0.6
+  basis: assumption
+  source: "Engineering starting values; not taken from a specific source."
+  notes: "Very low pressure drop and poor fine-particle capture. Mostly used for support layers and roughing filters."
+
+activated_carbon:
+  name: Activated carbon
+  diameter_mm: 1.0
+  diameter_range_mm: [0.6, 2.4]
+  sphericity: 0.75
+  sphericity_range: [0.65, 0.75]
+  porosity: 0.50
+  porosity_dense: 0.45
+  porosity_loose: 0.55
+  density_kg_m3: 1400
+  contact_factor: 1.2
+  basis: literature
+  source: "Porosity, sphericity and water-filled particle density are consistent with typical GAC values in Crittenden et al. (2012), MWH's Water Treatment, 3rd ed."
+  notes: "High porosity keeps pressure drop low. GAC also adsorbs dissolved compounds, which these particle models do not cover."
+
+ceramic_beads:
+  name: Ceramic beads
+  diameter_mm: 1.5
+  diameter_range_mm: [0.5, 3.0]
+  sphericity: 0.95
+  sphericity_range: [0.90, 1.0]
+  porosity: 0.40
+  porosity_dense: 0.37
+  porosity_loose: 0.43
+  density_kg_m3: 2400
+  contact_factor: 0.9
+  basis: assumption
+  source: "Engineering starting values. Density varies widely by product; use the supplier's data sheet."
+  notes: "Rounded, uniform grains pack predictably and keep pressure drop moderate. A rough surface can help attachment."
+
+glass_beads:
+  name: Glass beads
+  diameter_mm: 1.0
+  diameter_range_mm: [0.25, 3.0]
+  sphericity: 1.0
+  sphericity_range: [0.98, 1.0]
+  porosity: 0.38
+  porosity_dense: 0.36
+  porosity_loose: 0.40
+  density_kg_m3: 2500
+  contact_factor: 0.8
+  basis: literature
+  source: "Porosity range from random packing of equal spheres, Scott (1960), Nature 188, 908-909. Density is typical for soda-lime glass."
+  notes: "Closest to the ideal spheres behind the Ergun equation, so the best medium for checking the rig. Smooth surfaces usually capture less."
+
+custom:
+  name: Custom
+  diameter_mm: 1.0
+  diameter_range_mm: [0.05, 20.0]
+  sphericity: 0.85
+  sphericity_range: [0.30, 1.0]
+  porosity: 0.40
+  porosity_dense: 0.25
+  porosity_loose: 0.70
+  density_kg_m3: 2500
+  contact_factor: 1.0
+  basis: assumption
+  source: "Placeholder values; enter your own."
+  notes: "Enter measured properties for your own medium."
